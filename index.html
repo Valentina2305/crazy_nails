@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crazy Nails - Manicura Profesional</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-primary: #FF6B9D;
+            --color-secondary: #C44569;
+            --color-accent: #FFC107;
+            --color-dark: #2C3E50;
+            --color-light: #FFF5F7;
+            --color-white: #FFFFFF;
+            --gradient-main: linear-gradient(135deg, #FF6B9D 0%, #C44569 100%);
+            --gradient-soft: linear-gradient(135deg, #FFF5F7 0%, #FFE5EC 100%);
+            --shadow-sm: 0 2px 8px rgba(255, 107, 157, 0.1);
+            --shadow-md: 0 4px 16px rgba(255, 107, 157, 0.2);
+            --shadow-lg: 0 8px 32px rgba(255, 107, 157, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--color-dark);
+            background: var(--color-white);
+            overflow-x: hidden;
+        }
+
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow-sm);
+            z-index: 1000;
+            animation: slideDown 0.6s ease-out;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.2rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 900;
+            background: var(--gradient-main);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--color-dark);
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-main);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            min-height: 90vh;
+            background: var(--gradient-soft);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255, 107, 157, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            top: -200px;
+            right: -200px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-text h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            color: var(--color-dark);
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .hero-text h1 .highlight {
+            background: var(--gradient-main);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            color: var(--color-dark);
+            margin-bottom: 2.5rem;
+            opacity: 0.8;
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: var(--gradient-main);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            box-shadow: var(--shadow-md);
+            transition: transform 0.3s, box-shadow 0.3s;
+            animation: fadeInUp 0.8s ease-out 0.6s both;
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .hero-image {
+            position: relative;
+            animation: fadeInRight 1s ease-out 0.4s both;
+        }
+
+        .nail-showcase {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .nail-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: transform 0.3s;
+        }
+
+        .nail-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .nail-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        /* Gallery Section */
+        .gallery {
+            padding: 6rem 2rem;
+            background: var(--color-white);
+        }
+
+        .section-title {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            color: var(--color-dark);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.1rem;
+            color: var(--color-dark);
+            opacity: 0.7;
+            margin-bottom: 4rem;
+        }
+
+        .gallery-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            cursor: pointer;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 100%);
+            padding: 2rem;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        .gallery-overlay h3 {
+            color: white;
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .upload-section {
+            max-width: 800px;
+            margin: 4rem auto 0;
+            padding: 3rem;
+            background: var(--gradient-soft);
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        .upload-section h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--color-dark);
+        }
+
+        .upload-area {
+            border: 3px dashed var(--color-primary);
+            border-radius: 15px;
+            padding: 3rem;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .upload-area:hover {
+            background: var(--color-light);
+            border-color: var(--color-secondary);
+        }
+
+        .upload-area input {
+            display: none;
+        }
+
+        .upload-icon {
+            font-size: 3rem;
+            color: var(--color-primary);
+            margin-bottom: 1rem;
+        }
+
+        .gallery-preview {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .preview-item {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .preview-item img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+        }
+
+        .remove-btn {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: rgba(255, 0, 0, 0.8);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Price List Section */
+        .price-list-section {
+            max-width: 900px;
+            margin: 0 auto 3rem;
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .price-list-section h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--color-dark);
+            text-align: center;
+        }
+
+        .price-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .price-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 1.5rem;
+            background: var(--gradient-soft);
+            border-radius: 12px;
+            transition: transform 0.2s;
+        }
+
+        .price-item:hover {
+            transform: translateX(5px);
+        }
+
+        .price-item-name {
+            font-weight: 500;
+            color: var(--color-dark);
+        }
+
+        .price-item-amount {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--color-primary);
+        }
+
+        /* Booking Section */
+        .booking {
+            padding: 6rem 2rem;
+            background: var(--gradient-soft);
+        }
+
+        .booking-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 3rem;
+            border-radius: 30px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .pricing-table {
+            max-width: 500px;
+            margin: 0 auto 3rem;
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .pricing-table h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: var(--color-dark);
+        }
+
+        .price-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            border-bottom: 1px solid #f0f0f0;
+            transition: background 0.3s;
+        }
+
+        .price-item:last-child {
+            border-bottom: none;
+        }
+
+        .price-item:hover {
+            background: var(--color-light);
+        }
+
+        .price-item .service-name {
+            font-weight: 500;
+            color: var(--color-dark);
+        }
+
+        .price-item .service-emoji {
+            margin-right: 0.5rem;
+        }
+
+        .price-item .service-price {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--color-primary);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--color-dark);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #E0E0E0;
+            border-radius: 15px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--color-primary);
+        }
+
+        .submit-button {
+            width: 100%;
+            padding: 1.2rem;
+            background: var(--gradient-main);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: var(--shadow-md);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .submit-button:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .submit-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 3rem;
+            border-radius: 30px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            animation: scaleIn 0.3s ease-out;
+        }
+
+        .modal-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .modal h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--color-dark);
+        }
+
+        .modal p {
+            margin-bottom: 2rem;
+            color: var(--color-dark);
+            opacity: 0.8;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .modal-button {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .modal-button.primary {
+            background: var(--gradient-main);
+            color: white;
+        }
+
+        .modal-button.secondary {
+            background: #E0E0E0;
+            color: var(--color-dark);
+        }
+
+        .modal-button:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--color-dark);
+            color: white;
+            padding: 4rem 2rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a:hover {
+            color: var(--color-primary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--color-primary);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Animations */
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+            }
+            to {
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .hero-text h1 {
+                font-size: 3rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .price-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">Crazy Nails 💅</div>
+            <ul class="nav-links">
+                <li><a href="#home">Inicio</a></li>
+                <li><a href="#gallery">Galería</a></li>
+                <li><a href="#booking">Reservar</a></li>
+                <li><a href="#contact">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Uñas que <span class="highlight">Enamoran</span></h1>
+                <p>Transforma tus manos con diseños únicos y profesionales. Cada detalle cuenta, cada uña es una obra de arte.</p>
+                <a href="#booking" class="cta-button">Reservar Turno</a>
+            </div>
+            <div class="hero-image">
+                <div class="nail-showcase">
+                    <div class="nail-card">
+                        <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=400&h=300&fit=crop" alt="Diseño de uñas 1">
+                    </div>
+                    <div class="nail-card">
+                        <img src="https://images.unsplash.com/photo-1610992015762-45dca7c44c25?w=400&h=300&fit=crop" alt="Diseño de uñas 2">
+                    </div>
+                    <div class="nail-card">
+                        <img src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?w=400&h=300&fit=crop" alt="Diseño de uñas 3">
+                    </div>
+                    <div class="nail-card">
+                        <img src="https://images.unsplash.com/photo-1519014816548-bf5fe059798b?w=400&h=300&fit=crop" alt="Diseño de uñas 4">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="gallery">
+        <h2 class="section-title">Nuestra Galería</h2>
+        <p class="section-subtitle">Descubre nuestros trabajos más recientes</p>
+        
+        <div class="gallery-grid" id="galleryGrid">
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=600&h=800&fit=crop" alt="Diseño elegante">
+                <div class="gallery-overlay">
+                    <h3>Diseño Elegante</h3>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1610992015762-45dca7c44c25?w=600&h=800&fit=crop" alt="Manicura francesa">
+                <div class="gallery-overlay">
+                    <h3>Francesa Moderna</h3>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?w=600&h=800&fit=crop" alt="Uñas decoradas">
+                <div class="gallery-overlay">
+                    <h3>Diseño Artístico</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="upload-section">
+            <h3>🎨 Agrega tus Diseños</h3>
+            <p>Sube fotos de tus trabajos para mostrarlos en la galería</p>
+            <div class="upload-area" onclick="document.getElementById('fileInput').click()">
+                <div class="upload-icon">📸</div>
+                <p><strong>Click para subir imágenes</strong></p>
+                <p style="font-size: 0.9rem; opacity: 0.7;">JPG, PNG o WEBP</p>
+                <input type="file" id="fileInput" accept="image/*" multiple>
+            </div>
+            <div class="gallery-preview" id="galleryPreview"></div>
+        </div>
+    </section>
+
+    <section id="booking" class="booking">
+        <h2 class="section-title">Reserva tu Turno</h2>
+        <p class="section-subtitle">Agenda tu cita y paga la seña online</p>
+        
+        <!-- Lista de Precios Compacta -->
+        <div class="price-list-section">
+            <h3>💰 Lista de Precios</h3>
+            <div class="price-grid">
+                <div class="price-item">
+                    <span class="price-item-name">💅 Manicura</span>
+                    <span class="price-item-amount">$5.000</span>
+                </div>
+                <div class="price-item">
+                    <span class="price-item-name">💎 Semipermanente</span>
+                    <span class="price-item-amount">$6.000</span>
+                </div>
+                <div class="price-item">
+                    <span class="price-item-name">🎨 Diseño Premium</span>
+                    <span class="price-item-amount">$7.000</span>
+                </div>
+                <div class="price-item">
+                    <span class="price-item-name">🌟 Kapping</span>
+                    <span class="price-item-amount">$7.500</span>
+                </div>
+                <div class="price-item">
+                    <span class="price-item-name">✨ Esculpidas</span>
+                    <span class="price-item-amount">$8.000</span>
+                </div>
+                <div class="price-item">
+                    <span class="price-item-name">✨ Soft Gel</span>
+                    <span class="price-item-amount">$8.500</span>
+                </div>
+                <div class="price-item">
+                    <span class="price-item-name">💎 Polygel</span>
+                    <span class="price-item-amount">$9.000</span>
+                </div>
+                <div class="price-item">
+                    <span class="price-item-name">🎀 Acrilicas</span>
+                    <span class="price-item-amount">$8.500</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="booking-container">
+            <form id="bookingForm">
+                <div class="form-group">
+                    <label>Nombre Completo</label>
+                    <input type="text" id="clientName" required placeholder="Tu nombre">
+                </div>
+
+                <div class="form-group">
+                    <label>Teléfono</label>
+                    <input type="tel" id="clientPhone" required placeholder="+54 9 11 1234-5678">
+                </div>
+
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="clientEmail" required placeholder="tu@email.com">
+                </div>
+
+                <div class="form-group">
+                    <label>Servicio</label>
+                    <select id="serviceSelect" required>
+                        <option value="">Seleccionar servicio</option>
+                        <option value="manicura" data-price="5000">💅 Manicura - $5.000</option>
+                        <option value="semi" data-price="6000">💎 Semipermanente - $6.000</option>
+                        <option value="diseno" data-price="7000">🎨 Diseño Premium - $7.000</option>
+                        <option value="kapping" data-price="7500">🌟 Kapping - $7.500</option>
+                        <option value="esculpidas" data-price="8000">✨ Esculpidas - $8.000</option>
+                        <option value="soft-gel" data-price="8500">✨ Soft Gel - $8.500</option>
+                        <option value="polygel" data-price="9000">💎 Polygel - $9.000</option>
+                        <option value="acrilicas" data-price="8500">🎀 Acrílicas - $8.500</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Fecha</label>
+                    <input type="date" id="appointmentDate" required>
+                    <small style="color: var(--color-primary); font-weight: 500; display: block; margin-top: 0.5rem;">
+                        ⚠️ Los domingos no trabajamos
+                    </small>
+                </div>
+
+                <div class="form-group">
+                    <label>Hora</label>
+                    <select id="appointmentTime" required>
+                        <option value="">Seleccionar horario</option>
+                        <option value="09:00">09:00</option>
+                        <option value="10:00">10:00</option>
+                        <option value="11:00">11:00</option>
+                        <option value="12:00">12:00</option>
+                        <option value="14:00">14:00</option>
+                        <option value="15:00">15:00</option>
+                        <option value="16:00">16:00</option>
+                        <option value="17:00">17:00</option>
+                        <option value="18:00">18:00</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Observaciones (opcional)</label>
+                    <textarea id="comments" rows="3" placeholder="Detalles sobre colores, diseño, largo de uñas, decoraciones..."></textarea>
+                </div>
+
+                <button type="submit" class="submit-button">Confirmar y Pagar Seña</button>
+            </form>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Crazy Nails</h3>
+                <p>Tu salón de manicura de confianza. Diseños únicos que reflejan tu personalidad.</p>
+                <div class="social-links">
+                    <a href="#" title="Instagram">📷</a>
+                    <a href="#" title="Facebook">👍</a>
+                    <a href="#" title="WhatsApp">💬</a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Contacto</h3>
+                <p>📍 Buenos Aires, Argentina</p>
+                <p>📞 +54 9 11 1234-5678</p>
+                <p>✉️ <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="422b2c242d02213023383b2c232b2e316c212d2f">[email&#160;protected]</a></p>
+            </div>
+            <div class="footer-section">
+                <h3>Horarios</h3>
+                <p>Lunes a Viernes: 9:00 - 19:00</p>
+                <p>Sábados: 9:00 - 16:00</p>
+                <p>Domingos: Cerrado</p>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2026 Crazy Nails. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <div class="modal" id="confirmationModal">
+        <div class="modal-content">
+            <div class="modal-icon">✅</div>
+            <h2>¡Turno Confirmado!</h2>
+            <p id="confirmationMessage"></p>
+            <div class="modal-buttons">
+                <button class="modal-button primary" id="payButton">Pagar Seña (30%)</button>
+                <button class="modal-button secondary" id="closeModal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+        // Gallery Upload
+        const fileInput = document.getElementById('fileInput');
+        const galleryPreview = document.getElementById('galleryPreview');
+        const galleryGrid = document.getElementById('galleryGrid');
+        let uploadedImages = [];
+
+        fileInput.addEventListener('change', (e) => {
+            const files = Array.from(e.target.files);
+            
+            files.forEach(file => {
+                if (file.type.startsWith('image/')) {
+                    const reader = new FileReader();
+                    
+                    reader.onload = (event) => {
+                        uploadedImages.push(event.target.result);
+                        
+                        // Preview
+                        const previewItem = document.createElement('div');
+                        previewItem.className = 'preview-item';
+                        previewItem.innerHTML = `
+                            <img src="${event.target.result}" alt="Preview">
+                            <button class="remove-btn" onclick="removeImage(${uploadedImages.length - 1})">×</button>
+                        `;
+                        galleryPreview.appendChild(previewItem);
+                        
+                        // Add to main gallery
+                        const galleryItem = document.createElement('div');
+                        galleryItem.className = 'gallery-item';
+                        galleryItem.innerHTML = `
+                            <img src="${event.target.result}" alt="Diseño">
+                            <div class="gallery-overlay">
+                                <h3>Diseño Nuevo</h3>
+                            </div>
+                        `;
+                        galleryGrid.appendChild(galleryItem);
+                    };
+                    
+                    reader.readAsDataURL(file);
+                }
+            });
+        });
+
+        function removeImage(index) {
+            uploadedImages.splice(index, 1);
+            galleryPreview.innerHTML = '';
+            uploadedImages.forEach((img, i) => {
+                const previewItem = document.createElement('div');
+                previewItem.className = 'preview-item';
+                previewItem.innerHTML = `
+                    <img src="${img}" alt="Preview">
+                    <button class="remove-btn" onclick="removeImage(${i})">×</button>
+                `;
+                galleryPreview.appendChild(previewItem);
+            });
+        }
+
+        // Set minimum date to today and validate Sundays
+        const dateInput = document.getElementById('appointmentDate');
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.min = today;
+
+        // Validate Sunday selection
+        dateInput.addEventListener('change', function() {
+            const selectedDate = new Date(this.value + 'T12:00:00');
+            if (selectedDate.getDay() === 0) {
+                alert('❌ Los domingos no trabajamos. Por favor selecciona otro día.');
+                this.value = '';
+            }
+        });
+
+        // Booking Form
+        const bookingForm = document.getElementById('bookingForm');
+        const confirmationModal = document.getElementById('confirmationModal');
+        const confirmationMessage = document.getElementById('confirmationMessage');
+        const payButton = document.getElementById('payButton');
+        const closeModal = document.getElementById('closeModal');
+        const serviceSelect = document.getElementById('serviceSelect');
+
+        bookingForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const selectedOption = serviceSelect.options[serviceSelect.selectedIndex];
+            const selectedService = serviceSelect.value;
+            const selectedPrice = parseInt(selectedOption.dataset.price);
+
+            if (!selectedService) {
+                alert('Por favor selecciona un servicio');
+                return;
+            }
+
+            // Validate that selected date is not Sunday
+            const selectedDate = new Date(document.getElementById('appointmentDate').value + 'T00:00:00');
+            if (selectedDate.getDay() === 0) {
+                alert('❌ Los domingos no trabajamos. Por favor selecciona otro día.');
+                return;
+            }
+
+            const formData = {
+                name: document.getElementById('clientName').value,
+                phone: document.getElementById('clientPhone').value,
+                email: document.getElementById('clientEmail').value,
+                service: selectedService,
+                price: selectedPrice,
+                date: document.getElementById('appointmentDate').value,
+                time: document.getElementById('appointmentTime').value,
+                comments: document.getElementById('comments').value
+            };
+
+            // Format date
+            const appointmentDate = new Date(formData.date + 'T' + formData.time);
+            const formattedDate = appointmentDate.toLocaleDateString('es-AR', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+
+            // Show confirmation modal
+            confirmationMessage.innerHTML = `
+                <strong>${formData.name}</strong><br>
+                ${formattedDate} a las ${formData.time}<br>
+                Servicio: ${selectedOption.text}<br>
+                <strong>Total: $${formData.price.toLocaleString()}</strong>
+            `;
+
+            confirmationModal.classList.add('active');
+
+            // Send WhatsApp notification to manicurist
+            const whatsappMessage = `🎀 *NUEVO TURNO SOLICITADO* 🎀%0A%0A` +
+                `👤 Cliente: ${formData.name}%0A` +
+                `📞 Teléfono: ${formData.phone}%0A` +
+                `📧 Email: ${formData.email}%0A` +
+                `💅 Servicio: ${formData.service}%0A` +
+                `💰 Precio: $${formData.price}%0A` +
+                `📅 Fecha: ${formattedDate}%0A` +
+                `⏰ Hora: ${formData.time}%0A` +
+                `${formData.comments ? `📝 Observaciones: ${formData.comments}%0A` : ''}%0A` +
+                `_Esperando confirmación y pago de seña_`;
+
+            // Replace with actual manicurist phone number
+            const manicuristPhone = '5491112345678'; // CAMBIAR POR TU NÚMERO
+            
+            // Store booking data for payment
+            sessionStorage.setItem('pendingBooking', JSON.stringify(formData));
+            sessionStorage.setItem('manicuristNotification', whatsappMessage);
+            sessionStorage.setItem('manicuristPhone', manicuristPhone);
+        });
+
+        payButton.addEventListener('click', () => {
+            const bookingData = JSON.parse(sessionStorage.getItem('pendingBooking'));
+            const depositAmount = Math.round(bookingData.price * 0.3); // 30% seña
+
+            // MercadoPago preference creation
+            // IMPORTANTE: Necesitas crear una preferencia de pago en tu backend
+            // Este es un ejemplo de cómo sería la integración
+            
+            alert(`🔐 Redirigiendo a MercadoPago...\n\nSeña a pagar: $${depositAmount}\n\n⚠️ NOTA IMPORTANTE:\nPara activar pagos reales, necesitas:\n1. Cuenta de MercadoPago\n2. Access Token\n3. Backend para crear preferencias\n\nContacta al desarrollador para configurarlo.`);
+            
+            // Enviar notificación a la manicurista
+            const whatsappMessage = sessionStorage.getItem('manicuristNotification');
+            const manicuristPhone = sessionStorage.getItem('manicuristPhone');
+            
+            // Abrir WhatsApp en nueva pestaña
+            window.open(`https://wa.me/${manicuristPhone}?text=${whatsappMessage}`, '_blank');
+            
+            confirmationModal.classList.remove('active');
+            bookingForm.reset();
+        });
+
+        closeModal.addEventListener('click', () => {
+            confirmationModal.classList.remove('active');
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.gallery-item, .booking-container').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'all 0.6s ease-out';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
